@@ -92,54 +92,54 @@ str(obj@resultados_analisis$biofilm_gen_paths, max.level = 2)
 obj@graficos$biofilm_gen_plot_func()
 
 ## ----raw-workflow, eval = FALSE-----------------------------------------------
-# library(bsocialv2)
-# library(readr)
-# 
-# obj <- new("bsocial")
-# obj@id_proyecto <- "raw_example"
-# 
-# # Read consortia matrix
-# consortia <- read.csv(
-#   system.file("extdata", "consortia.csv", package = "bsocialv2")
-# )
-# if (!"Consortia" %in% colnames(consortia)) colnames(consortia)[1] <- "Consortia"
-# 
-# obj@cepas_seleccionadas <- setdiff(colnames(consortia), "Consortia")
-# 
-# # Read plate CSVs
-# plate_files <- paste0("plate", 1:6, ".csv")
-# plates <- lapply(plate_files, function(f) {
-#   read_csv(system.file("extdata", f, package = "bsocialv2"), show_col_types = FALSE)
-# })
-# 
-# obj@datos_crudos <- list(
-#   consortia = consortia,
-#   plates    = plates,
-#   type      = "raw"
-# )
-# 
-# # Step 1: Preprocess raw data (background correction + replicate aggregation)
-# #   groups    - integer vector assigning plates to replicate groups
-# #   bg_type   - "blank" (subtract blank well) or "threshold" (subtract OD value)
-# #   bg_param  - blank well ID (for "blank") or numeric threshold (for "threshold")
-# obj <- transform_raw_data(obj,
-#   groups   = c(1, 1, 2, 2, 3, 3),
-#   bg_type  = "blank",
-#   bg_param = "BLANK"
-# )
-# 
-# # Step 2: Calculate growth parameters
-# obj <- calculate_growth_params(obj, method = "growthcurver")
-# 
-# # Optional: visualize processed curves
-# obj <- plot_processed_curves(obj)
-# obj@graficos$processed_curves_plot
-# 
-# # Step 3 onwards: same pipeline as curated workflow
-# obj <- analyze_growth(obj)
-# obj <- analyze_social_behavior(obj)
-# obj <- summarize_social_behavior(obj)
-# obj <- analyze_diversity(obj)
-# obj <- analyze_stability(obj)
-# obj <- analyze_biofilm_sequence(obj)
+#  library(bsocialv2)
+#  library(readr)
+#  
+#  obj <- new("bsocial")
+#  obj@id_proyecto <- "raw_example"
+#  
+#  # Read consortia matrix
+#  consortia <- read.csv(
+#    system.file("extdata", "consortia.csv", package = "bsocialv2")
+#  )
+#  if (!"Consortia" %in% colnames(consortia)) colnames(consortia)[1] <- "Consortia"
+#  
+#  obj@cepas_seleccionadas <- setdiff(colnames(consortia), "Consortia")
+#  
+#  # Read plate CSVs
+#  plate_files <- paste0("plate", 1:6, ".csv")
+#  plates <- lapply(plate_files, function(f) {
+#    read_csv(system.file("extdata", f, package = "bsocialv2"), show_col_types = FALSE)
+#  })
+#  
+#  obj@datos_crudos <- list(
+#    consortia = consortia,
+#    plates    = plates,
+#    type      = "raw"
+#  )
+#  
+#  # Step 1: Preprocess raw data (background correction + replicate aggregation)
+#  #   groups    - integer vector assigning plates to replicate groups
+#  #   bg_type   - "blank" (subtract blank well) or "threshold" (subtract OD value)
+#  #   bg_param  - blank well ID (for "blank") or numeric threshold (for "threshold")
+#  obj <- transform_raw_data(obj,
+#    groups   = c(1, 1, 2, 2, 3, 3),
+#    bg_type  = "blank",
+#    bg_param = "BLANK"
+#  )
+#  
+#  # Step 2: Calculate growth parameters
+#  obj <- calculate_growth_params(obj, method = "growthcurver")
+#  
+#  # Optional: visualize processed curves
+#  obj <- plot_processed_curves(obj)
+#  obj@graficos$processed_curves_plot
+#  
+#  # Step 3 onwards: same pipeline as curated workflow
+#  obj <- analyze_growth(obj)
+#  obj <- analyze_social_behavior(obj)
+#  obj <- summarize_social_behavior(obj)
+#  obj <- analyze_diversity(obj)
+#  obj <- analyze_stability(obj)
+#  obj <- analyze_biofilm_sequence(obj)
 
